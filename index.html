@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes Hub | Notes, PYQs and exam updates in one place</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Notes<span>Hub</span></div>
+  <nav><a href="#list">Browse</a><button id="addBtn" class="btn solid">Share a resource</button></nav>
+</header>
+
+<section class="hero">
+  <h1>Every note and past paper, found in seconds.</h1>
+  <p>Stop digging through WhatsApp groups and Drive folders. Search by subject, branch or semester.</p>
+  <label class="search"><span class="sr">Search resources</span>
+    <input id="q" type="search" placeholder="Try &quot;DBMS&quot;, &quot;2024&quot; or &quot;networks&quot;" autocomplete="off">
+    <kbd>/</kbd>
+  </label>
+  <div class="stats" id="stats"></div>
+</section>
+
+<main class="layout" id="list">
+  <aside class="filters" aria-label="Filters">
+    <h2>Filter</h2>
+    <label>Branch<select id="branch"></select></label>
+    <label>Semester<select id="sem"></select></label>
+    <label class="check"><input type="checkbox" id="savedOnly"> Saved only</label>
+    <button id="reset" class="btn">Clear filters</button>
+    <p class="hint">Resources you share are stored in this browser.</p>
+  </aside>
+
+  <div class="results">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <p id="count" class="count" aria-live="polite"></p>
+    <ul id="items" class="items"></ul>
+  </div>
+</main>
+
+<footer>Built by Prince Kumar, Amritraj, Aryan, Nitin Kumar and Ankit Kumar | Information Technology</footer>
+
+<dialog id="viewDlg"><div id="viewBody"></div><form method="dialog"><button class="btn">Close</button></form></dialog>
+
+<dialog id="addDlg">
+  <form id="addForm">
+    <h2>Share a resource</h2>
+    <label>Title<input name="title" required maxlength="80"></label>
+    <label>Subject<input name="subject" required maxlength="50"></label>
+    <div class="two">
+      <label>Branch<select name="branch" id="fBranch"></select></label>
+      <label>Semester<select name="sem" id="fSem"></select></label>
+    </div>
+    <div class="two">
+      <label>Type<select name="type" id="fType"></select></label>
+      <label>Year<input name="year" type="number" min="2015" max="2030" value="2025"></label>
+    </div>
+    <label>Link (Drive, PDF or website)<input name="link" type="url" placeholder="https://"></label>
+    <label>Short description<textarea name="desc" rows="3" maxlength="200"></textarea></label>
+    <div class="row"><button type="button" class="btn" id="cancelAdd">Cancel</button><button class="btn solid">Add resource</button></div>
+  </form>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
